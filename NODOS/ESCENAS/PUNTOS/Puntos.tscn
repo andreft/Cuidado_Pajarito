@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://IMAGENES/TILES/gem_yellow.png" type="Texture" id=1]
+[ext_resource path="res://IMAGENES/TILES/gem_blue.png" type="Texture" id=2]
+[ext_resource path="res://IMAGENES/TILES/gem_red.png" type="Texture" id=3]
+[ext_resource path="res://IMAGENES/TILES/gem_green.png" type="Texture" id=4]
+[ext_resource path="res://NODOS/ESCENAS/PUNTOS/Puntos.gd" type="Script" id=5]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 143.366
+
+[sub_resource type="SpriteFrames" id=2]
+animations = [ {
+"frames": [ ExtResource( 2 ), ExtResource( 4 ), ExtResource( 3 ), ExtResource( 1 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[node name="Puntos" type="Area2D" groups=[
+"PUNTOS",
+]]
+position = Vector2( 0, 4.75684 )
+script = ExtResource( 5 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource( 1 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+scale = Vector2( 2, 2 )
+frames = SubResource( 2 )
+
+[node name="Position2D_Puntos_Pantalla" type="Position2D" parent="."]
+position = Vector2( -1.49832, -3.74577 )
+
+[node name="Timer_Dead" type="Timer" parent="."]
+wait_time = 16.0
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_Puntos_body_entered"]
+[connection signal="timeout" from="Timer_Dead" to="." method="_on_Timer_Dead_timeout"]

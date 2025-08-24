@@ -1,0 +1,335 @@
+[gd_scene load_steps=31 format=2]
+
+[ext_resource path="res://IMAGENES/Backgrounds/4.png" type="Texture" id=1]
+[ext_resource path="res://NODOS/NIVEL/NIVEL_1.gd" type="Script" id=2]
+[ext_resource path="res://IMAGENES/Backgrounds/1.png" type="Texture" id=3]
+[ext_resource path="res://IMAGENES/Backgrounds/2.png" type="Texture" id=4]
+[ext_resource path="res://IMAGENES/Backgrounds/5.png" type="Texture" id=5]
+[ext_resource path="res://IMAGENES/Backgrounds/6.png" type="Texture" id=6]
+[ext_resource path="res://IMAGENES/Backgrounds/3.png" type="Texture" id=7]
+[ext_resource path="res://IMAGENES/TITULO/LISTOS-22-8-2025.png" type="Texture" id=8]
+[ext_resource path="res://IMAGENES/TITULO/-FUERA-22-8-2025.png" type="Texture" id=9]
+[ext_resource path="res://IMAGENES/TITULO/EN-SUS-MARCAS-22-8-2025.png" type="Texture" id=10]
+[ext_resource path="res://NODOS/HUB/HUB.tscn" type="PackedScene" id=11]
+[ext_resource path="res://IMAGENES/Bird/Bird01/Bird01_00.png" type="Texture" id=12]
+[ext_resource path="res://SONIDOS/jugador_golpe.wav" type="AudioStream" id=13]
+[ext_resource path="res://FUENTES/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=15]
+[ext_resource path="res://IMAGENES/User Interfaces/Bg.png" type="Texture" id=16]
+[ext_resource path="res://IMAGENES/TITULO/MOVER-23-8-2025.png" type="Texture" id=17]
+[ext_resource path="res://IMAGENES/ICONOS/keyboard_arrows.png" type="Texture" id=18]
+[ext_resource path="res://IMAGENES/ICONOS/mouse_left.png" type="Texture" id=19]
+[ext_resource path="res://IMAGENES/ICONOS/keyboard_arrows_up.png" type="Texture" id=20]
+[ext_resource path="res://IMAGENES/ICONOS/keyboard_w_outline.png" type="Texture" id=21]
+[ext_resource path="res://IMAGENES/ICONOS/keyboard_w.png" type="Texture" id=22]
+[ext_resource path="res://IMAGENES/ICONOS/mouse.png" type="Texture" id=23]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 1 ) ],
+"loop": true,
+"name": "4",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 3 ) ],
+"loop": true,
+"name": "1",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 4 ) ],
+"loop": true,
+"name": "2",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 5 ) ],
+"loop": true,
+"name": "5",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 7 ) ],
+"loop": true,
+"name": "3",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 6 ) ],
+"loop": true,
+"name": "6",
+"speed": 5.0
+} ]
+
+[sub_resource type="Animation" id=2]
+resource_name = "Animar_Ready"
+length = 8.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 2, 4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 5760, 535.758 ), Vector2( 1920, 535.758 ), Vector2( -1920, 535.758 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 4, 6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 5760, 1005.74 ), Vector2( 1920, 1005.74 ), Vector2( -1920, 1005.74 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 6, 7.4 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 5760, 1541.7 ), Vector2( 1920, 1541.7 ), Vector2( -1920, 1541.7 ) ]
+}
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 1980, 200 )
+
+[sub_resource type="RectangleShape2D" id=4]
+extents = Vector2( 200, 1000 )
+
+[sub_resource type="SpriteFrames" id=5]
+animations = [ {
+"frames": [ ExtResource( 21 ), ExtResource( 22 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="DynamicFont" id=6]
+size = 150
+outline_size = 10
+outline_color = Color( 0.945098, 0.729412, 0.156863, 1 )
+font_data = ExtResource( 15 )
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [ ExtResource( 18 ), ExtResource( 20 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[sub_resource type="SpriteFrames" id=8]
+animations = [ {
+"frames": [ ExtResource( 23 ), ExtResource( 19 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[node name="NIVEL_1" type="Node2D" groups=[
+"NIVEL",
+]]
+script = ExtResource( 2 )
+
+[node name="Control_Backgroud" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Backgroud_1" type="ParallaxBackground" parent="Control_Backgroud"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Control_Backgroud/Backgroud_1"]
+motion_mirroring = Vector2( 4950, 0 )
+
+[node name="Fondo_1" type="AnimatedSprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 624.738, 1080.99 )
+scale = Vector2( 3.1, 3.1 )
+frames = SubResource( 1 )
+animation = "6"
+
+[node name="Fondo_2" type="AnimatedSprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 1862.86, 1080.99 )
+scale = Vector2( 3.1, 3.1 )
+frames = SubResource( 1 )
+animation = "6"
+
+[node name="Fondo_3" type="AnimatedSprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 3101.88, 1080.99 )
+scale = Vector2( 3.1, 3.1 )
+frames = SubResource( 1 )
+animation = "6"
+
+[node name="Fondo_4" type="AnimatedSprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 4341.35, 1080.99 )
+scale = Vector2( 3.1, 3.1 )
+frames = SubResource( 1 )
+animation = "6"
+
+[node name="Control_Ready" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Ready"]
+position = Vector2( 5760, 535.758 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 10 )
+
+[node name="Sprite2" type="Sprite" parent="Control_Ready"]
+position = Vector2( 5760, 1005.74 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 8 )
+
+[node name="Sprite3" type="Sprite" parent="Control_Ready"]
+position = Vector2( 5760, 1541.7 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 9 )
+
+[node name="Animar_Ready" type="AnimationPlayer" parent="Control_Ready"]
+anims/Animar_Ready = SubResource( 2 )
+
+[node name="Timer_Animar_Ready" type="Timer" parent="Control_Ready"]
+one_shot = true
+autostart = true
+
+[node name="Control_Perimetro" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Borders_Perimetros" type="Area2D" parent="Control_Perimetro"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control_Perimetro/Borders_Perimetros"]
+position = Vector2( 1944.8, 14.3884 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Control_Perimetro/Borders_Perimetros"]
+position = Vector2( 1926.82, 2130 )
+shape = SubResource( 3 )
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Control_Perimetro/Borders_Perimetros"]
+position = Vector2( -203.77, 1042.82 )
+shape = SubResource( 4 )
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Control_Perimetro/Borders_Perimetros"]
+position = Vector2( 4039.44, 1072.79 )
+shape = SubResource( 4 )
+
+[node name="Sonido_Golpe" type="AudioStreamPlayer" parent="Control_Perimetro"]
+pause_mode = 2
+stream = ExtResource( 13 )
+volume_db = -5.0
+
+[node name="Control_Mover" type="Control" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor_Grafico" type="Control" parent="Control_Mover"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 1188, 676 )
+scale = Vector2( 6.5, 5 )
+texture = ExtResource( 16 )
+
+[node name="Sprite2" type="Sprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 1205.6, 490.274 )
+scale = Vector2( 0.6, 0.6 )
+texture = ExtResource( 17 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 867.102, 711.836 )
+scale = Vector2( 1.5, 1.5 )
+frames = SubResource( 5 )
+frame = 1
+playing = true
+
+[node name="Label" type="Label" parent="Control_Mover/Control_Contenedor_Grafico"]
+margin_left = 725.676
+margin_top = 648.844
+margin_right = 1328.67
+margin_bottom = 799.844
+custom_fonts/font = SubResource( 6 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "|"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimatedSprite2" type="AnimatedSprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 1176.33, 707.346 )
+scale = Vector2( 1.5, 1.5 )
+frames = SubResource( 7 )
+playing = true
+
+[node name="Label3" type="Label" parent="Control_Mover/Control_Contenedor_Grafico"]
+margin_left = 1036.69
+margin_top = 648.844
+margin_right = 1639.69
+margin_bottom = 799.844
+custom_fonts/font = SubResource( 6 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "|"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="AnimatedSprite3" type="AnimatedSprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 1473.96, 710.04 )
+scale = Vector2( 1.5, 1.5 )
+frames = SubResource( 8 )
+frame = 1
+playing = true
+
+[node name="Sprite3" type="Sprite" parent="Control_Mover/Control_Contenedor_Grafico"]
+position = Vector2( 1167.53, 972.587 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 12 )
+
+[node name="Control_Timer" type="Control" parent="Control_Mover"]
+margin_right = 40.0
+margin_bottom = 40.0
+
+[node name="Timer_Jugar" type="Timer" parent="Control_Mover/Control_Timer"]
+
+[node name="Control_Obstaculos" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Timer_Llamar_Obstaculos" type="Timer" parent="Control_Obstaculos"]
+wait_time = 4.0
+
+[node name="HUB" parent="." instance=ExtResource( 11 )]
+
+[connection signal="animation_finished" from="Control_Ready/Animar_Ready" to="." method="_on_Animar_Ready_animation_finished"]
+[connection signal="timeout" from="Control_Ready/Timer_Animar_Ready" to="." method="_on_Timer_Animar_Ready_timeout"]
+[connection signal="body_entered" from="Control_Perimetro/Borders_Perimetros" to="." method="_on_Borders_Perimetros_body_entered"]
+[connection signal="timeout" from="Control_Mover/Control_Timer/Timer_Jugar" to="." method="_on_Timer_Jugar_timeout"]
+[connection signal="timeout" from="Control_Obstaculos/Timer_Llamar_Obstaculos" to="." method="_on_Timer_Llamar_Obstaculos_timeout"]

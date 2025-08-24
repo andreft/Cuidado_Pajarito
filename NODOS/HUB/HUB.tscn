@@ -1,0 +1,684 @@
+[gd_scene load_steps=27 format=2]
+
+[ext_resource path="res://NODOS/HUB/HUB.gd" type="Script" id=1]
+[ext_resource path="res://IMAGENES/ICONOS/pause.png" type="Texture" id=2]
+[ext_resource path="res://FUENTES/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://IMAGENES/TITULO/GAME-OVER-22-8-2025.png" type="Texture" id=4]
+[ext_resource path="res://IMAGENES/User Interfaces/Bg.png" type="Texture" id=5]
+[ext_resource path="res://IMAGENES/TITULO/Juego-pausado-22-8-2025.png" type="Texture" id=6]
+[ext_resource path="res://IMAGENES/ICONOS/return.png" type="Texture" id=7]
+[ext_resource path="res://IMAGENES/ICONOS/home.png" type="Texture" id=8]
+[ext_resource path="res://IMAGENES/ICONOS/exit.png" type="Texture" id=9]
+[ext_resource path="res://IMAGENES/User Interfaces/Trophy.png" type="Texture" id=10]
+[ext_resource path="res://IMAGENES/User Interfaces/ScoreBackground.png" type="Texture" id=11]
+[ext_resource path="res://IMAGENES/TITULO/-BIEN-HECHO-22-8-2025.png" type="Texture" id=12]
+[ext_resource path="res://SONIDOS/Joshua McLean - Mountain Trials  NO COPYRIGHT 8-bit Music.mp3" type="AudioStream" id=13]
+[ext_resource path="res://SONIDOS/gameover.wav" type="AudioStream" id=14]
+
+[sub_resource type="StyleBoxFlat" id=1]
+bg_color = Color( 0.137255, 0.176471, 0.207843, 1 )
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 50
+border_color = Color( 0.945098, 0.729412, 0.156863, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="DynamicFont" id=2]
+size = 150
+outline_size = 10
+outline_color = Color( 0.945098, 0.729412, 0.156863, 1 )
+font_data = ExtResource( 3 )
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.87451, 0.72549, 0.266667, 1 )
+border_width_bottom = 50
+border_color = Color( 0.709804, 0.552941, 0.262745, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0.768627, 0.423529, 0.356863, 1 )
+border_width_bottom = 50
+border_color = Color( 0.639216, 0.356863, 0.321569, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.917647, 0.505882, 0.0627451, 1 )
+border_width_bottom = 50
+border_color = Color( 0.737255, 0.411765, 0.129412, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=6]
+bg_color = Color( 0.87451, 0.72549, 0.266667, 1 )
+border_width_bottom = 50
+border_color = Color( 0.709804, 0.552941, 0.262745, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=7]
+bg_color = Color( 0.768627, 0.423529, 0.356863, 1 )
+border_width_bottom = 50
+border_color = Color( 0.639216, 0.356863, 0.321569, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=8]
+bg_color = Color( 0.917647, 0.505882, 0.0627451, 1 )
+border_width_bottom = 50
+border_color = Color( 0.737255, 0.411765, 0.129412, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="DynamicFont" id=9]
+size = 120
+outline_size = 10
+outline_color = Color( 0.615494, 0.708071, 0.816406, 1 )
+extra_spacing_char = 5
+font_data = ExtResource( 3 )
+
+[sub_resource type="StyleBoxFlat" id=10]
+bg_color = Color( 0.87451, 0.72549, 0.266667, 1 )
+border_width_bottom = 50
+border_color = Color( 0.709804, 0.552941, 0.262745, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=11]
+bg_color = Color( 0.768627, 0.423529, 0.356863, 1 )
+border_width_bottom = 50
+border_color = Color( 0.639216, 0.356863, 0.321569, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=12]
+bg_color = Color( 0.917647, 0.505882, 0.0627451, 1 )
+border_width_bottom = 50
+border_color = Color( 0.737255, 0.411765, 0.129412, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="HUB" type="CanvasLayer"]
+pause_mode = 2
+script = ExtResource( 1 )
+
+[node name="Control_Sonido_Nivel" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sonido_Nivel" type="AudioStreamPlayer" parent="Control_Sonido_Nivel"]
+stream = ExtResource( 13 )
+volume_db = -20.0
+
+[node name="Control_Mostrar_Puntos" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor" type="Control" parent="Control_Mostrar_Puntos"]
+margin_top = -3.0
+margin_right = 40.0
+margin_bottom = 37.0
+
+[node name="Button" type="Button" parent="Control_Mostrar_Puntos/Control_Contenedor"]
+margin_left = 10.0
+margin_right = 3830.0
+margin_bottom = 300.0
+custom_styles/disabled = SubResource( 1 )
+disabled = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Puntos" type="Control" parent="Control_Mostrar_Puntos"]
+margin_top = -3.0
+margin_right = 40.0
+margin_bottom = 37.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Mostrar_Puntos/Control_Puntos"]
+margin_left = 700.982
+margin_top = 53.9391
+margin_right = 1303.98
+margin_bottom = 204.939
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Puntos: "
+
+[node name="Label_Mostrar_Puntos" type="Label" parent="Control_Mostrar_Puntos/Control_Puntos"]
+margin_left = 1299.36
+margin_top = 62.4148
+margin_right = 1902.36
+margin_bottom = 213.415
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "00000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Tiempo" type="Control" parent="Control_Mostrar_Puntos"]
+margin_top = -3.0
+margin_right = 40.0
+margin_bottom = 37.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label3" type="Label" parent="Control_Mostrar_Puntos/Control_Tiempo"]
+margin_left = 2352.52
+margin_top = 62.4148
+margin_right = 2955.52
+margin_bottom = 213.415
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Tiempo:"
+
+[node name="Label_Mostrar_Tiempo" type="Label" parent="Control_Mostrar_Puntos/Control_Tiempo"]
+margin_left = 2935.9
+margin_top = 54.2891
+margin_right = 3538.9
+margin_bottom = 205.289
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "00000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Boton_Pausa" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Pausa" type="Button" parent="Control_Boton_Pausa"]
+margin_left = 1900.0
+margin_top = 23.748
+margin_right = 2290.0
+margin_bottom = 393.748
+custom_styles/hover = SubResource( 3 )
+custom_styles/pressed = SubResource( 4 )
+custom_styles/normal = SubResource( 5 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Boton_Pausa/Button_Pausa"]
+position = Vector2( 192.633, 154.089 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 2 )
+
+[node name="Control_Menu_Pausa" type="Control" parent="."]
+pause_mode = 2
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor" type="Control" parent="Control_Menu_Pausa"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite2" type="Sprite" parent="Control_Menu_Pausa/Control_Contenedor"]
+position = Vector2( 1920, 1196.08 )
+scale = Vector2( 16, 12.679 )
+texture = ExtResource( 5 )
+
+[node name="Sprite3" type="Sprite" parent="Control_Menu_Pausa/Control_Contenedor"]
+position = Vector2( 1920, 699.342 )
+scale = Vector2( 2.5, 2.5 )
+texture = ExtResource( 6 )
+
+[node name="Control_Botones" type="Control" parent="Control_Menu_Pausa"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Volver" type="Button" parent="Control_Menu_Pausa/Control_Botones"]
+margin_left = 1000.0
+margin_top = 983.632
+margin_right = 1390.0
+margin_bottom = 1353.63
+custom_styles/hover = SubResource( 6 )
+custom_styles/pressed = SubResource( 7 )
+custom_styles/normal = SubResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Menu_Pausa/Control_Botones/Button_Volver"]
+margin_left = -109.941
+margin_top = 404.057
+margin_right = 493.059
+margin_bottom = 555.057
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "volver"
+align = 1
+valign = 1
+
+[node name="Sprite" type="Sprite" parent="Control_Menu_Pausa/Control_Botones/Button_Volver"]
+position = Vector2( 188.775, 154.795 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 7 )
+
+[node name="Button_Home" type="Button" parent="Control_Menu_Pausa/Control_Botones"]
+margin_left = 1700.0
+margin_top = 983.632
+margin_right = 2090.0
+margin_bottom = 1353.63
+custom_styles/hover = SubResource( 6 )
+custom_styles/pressed = SubResource( 7 )
+custom_styles/normal = SubResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Menu_Pausa/Control_Botones/Button_Home"]
+margin_left = -109.941
+margin_top = 404.057
+margin_right = 493.059
+margin_bottom = 555.057
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "inicio"
+align = 1
+valign = 1
+
+[node name="Sprite" type="Sprite" parent="Control_Menu_Pausa/Control_Botones/Button_Home"]
+position = Vector2( 194.942, 154.682 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 8 )
+
+[node name="Button_Salir" type="Button" parent="Control_Menu_Pausa/Control_Botones"]
+margin_left = 2400.0
+margin_top = 983.632
+margin_right = 2790.0
+margin_bottom = 1353.63
+custom_styles/hover = SubResource( 6 )
+custom_styles/pressed = SubResource( 7 )
+custom_styles/normal = SubResource( 8 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Menu_Pausa/Control_Botones/Button_Salir"]
+margin_left = -109.941
+margin_top = 404.057
+margin_right = 493.059
+margin_bottom = 555.057
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Salir"
+align = 1
+valign = 1
+
+[node name="Sprite" type="Sprite" parent="Control_Menu_Pausa/Control_Botones/Button_Salir"]
+position = Vector2( 197.06, 154.682 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 9 )
+
+[node name="Control_Game_Over" type="Control" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor" type="Control" parent="Control_Game_Over"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Game_Over/Control_Contenedor"]
+position = Vector2( 1905.85, 1096.76 )
+scale = Vector2( 16, 16 )
+texture = ExtResource( 5 )
+
+[node name="Sprite2" type="Sprite" parent="Control_Game_Over/Control_Contenedor"]
+position = Vector2( 1920, 491.445 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 4 )
+
+[node name="Control_Puntos_Actuales" type="Control" parent="Control_Game_Over"]
+margin_left = -2.51984
+margin_top = 15.119
+margin_right = 37.4802
+margin_bottom = 55.119
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite3" type="Sprite" parent="Control_Game_Over/Control_Puntos_Actuales"]
+position = Vector2( 1108.99, 915.929 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 10 )
+
+[node name="Label" type="Label" parent="Control_Game_Over/Control_Puntos_Actuales"]
+margin_left = 1340.19
+margin_top = 867.931
+margin_right = 2226.19
+margin_bottom = 1172.93
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Tus puntos: 
+"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite4" type="Sprite" parent="Control_Game_Over/Control_Puntos_Actuales"]
+position = Vector2( 2801.48, 916.753 )
+scale = Vector2( 4, 4 )
+texture = ExtResource( 11 )
+
+[node name="Label_GO_Mostrar_Puntos" type="Label" parent="Control_Game_Over/Control_Puntos_Actuales"]
+margin_left = 2636.6
+margin_top = 866.504
+margin_right = 2961.6
+margin_bottom = 987.504
+custom_fonts/font = SubResource( 9 )
+text = "0000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Maximo_Puntos" type="Control" parent="Control_Game_Over"]
+margin_left = -2.51984
+margin_top = 140.111
+margin_right = 37.4802
+margin_bottom = 180.111
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite3" type="Sprite" parent="Control_Game_Over/Control_Maximo_Puntos"]
+position = Vector2( 1104.75, 1212.58 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 10 )
+
+[node name="Label2" type="Label" parent="Control_Game_Over/Control_Maximo_Puntos"]
+margin_left = 1327.19
+margin_top = 1153.01
+margin_right = 2503.19
+margin_bottom = 1304.01
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Mayor puntaje:"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite4" type="Sprite" parent="Control_Game_Over/Control_Maximo_Puntos"]
+position = Vector2( 2806.52, 1173.78 )
+scale = Vector2( 4, 4 )
+texture = ExtResource( 11 )
+
+[node name="Label_GO_Mostrar_Puntos_Max" type="Label" parent="Control_Game_Over/Control_Maximo_Puntos"]
+margin_left = 2646.68
+margin_top = 1123.53
+margin_right = 2971.68
+margin_bottom = 1244.53
+custom_fonts/font = SubResource( 9 )
+text = "0000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Botton_Accion" type="Control" parent="Control_Game_Over"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Repetir" type="Button" parent="Control_Game_Over/Control_Botton_Accion"]
+margin_left = 1800.0
+margin_top = 1581.99
+margin_right = 2190.0
+margin_bottom = 1951.99
+custom_styles/hover = SubResource( 10 )
+custom_styles/pressed = SubResource( 11 )
+custom_styles/normal = SubResource( 12 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Game_Over/Control_Botton_Accion/Button_Repetir"]
+margin_left = -109.941
+margin_top = 404.057
+margin_right = 493.059
+margin_bottom = 555.057
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Repetir
+"
+align = 1
+valign = 1
+
+[node name="Sprite" type="Sprite" parent="Control_Game_Over/Control_Botton_Accion/Button_Repetir"]
+position = Vector2( 194.783, 156.81 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 7 )
+
+[node name="Control_GO_Audio" type="Control" parent="Control_Game_Over"]
+margin_right = 40.0
+margin_bottom = 40.0
+
+[node name="Sonido_GAMEOVER" type="AudioStreamPlayer" parent="Control_Game_Over/Control_GO_Audio"]
+stream = ExtResource( 14 )
+volume_db = -10.0
+
+[node name="Control_Winner" type="Control" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor" type="Control" parent="Control_Winner"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Winner/Control_Contenedor"]
+position = Vector2( 1905.85, 1096.76 )
+scale = Vector2( 16, 16 )
+texture = ExtResource( 5 )
+
+[node name="Sprite2" type="Sprite" parent="Control_Winner/Control_Contenedor"]
+position = Vector2( 1920, 491.445 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 12 )
+
+[node name="Control_Puntos_Actuales" type="Control" parent="Control_Winner"]
+margin_left = -2.51984
+margin_top = 15.119
+margin_right = 37.4802
+margin_bottom = 55.119
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite3" type="Sprite" parent="Control_Winner/Control_Puntos_Actuales"]
+position = Vector2( 1108.99, 915.929 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 10 )
+
+[node name="Label" type="Label" parent="Control_Winner/Control_Puntos_Actuales"]
+margin_left = 1340.19
+margin_top = 867.931
+margin_right = 2226.19
+margin_bottom = 1172.93
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Tus puntos: 
+"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite4" type="Sprite" parent="Control_Winner/Control_Puntos_Actuales"]
+position = Vector2( 2801.48, 916.753 )
+scale = Vector2( 4, 4 )
+texture = ExtResource( 11 )
+
+[node name="Label3" type="Label" parent="Control_Winner/Control_Puntos_Actuales"]
+margin_left = 2636.6
+margin_top = 866.504
+margin_right = 2961.6
+margin_bottom = 987.504
+custom_fonts/font = SubResource( 9 )
+text = "0000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Maximo_Puntos" type="Control" parent="Control_Winner"]
+margin_left = -2.51984
+margin_top = 140.111
+margin_right = 37.4802
+margin_bottom = 180.111
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite3" type="Sprite" parent="Control_Winner/Control_Maximo_Puntos"]
+position = Vector2( 1104.75, 1212.58 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 10 )
+
+[node name="Label2" type="Label" parent="Control_Winner/Control_Maximo_Puntos"]
+margin_left = 1327.19
+margin_top = 1153.01
+margin_right = 2503.19
+margin_bottom = 1304.01
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Mayor puntaje:"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite4" type="Sprite" parent="Control_Winner/Control_Maximo_Puntos"]
+position = Vector2( 2806.52, 1173.78 )
+scale = Vector2( 4, 4 )
+texture = ExtResource( 11 )
+
+[node name="Label3" type="Label" parent="Control_Winner/Control_Maximo_Puntos"]
+margin_left = 2646.68
+margin_top = 1123.53
+margin_right = 2971.68
+margin_bottom = 1244.53
+custom_fonts/font = SubResource( 9 )
+text = "0000"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Botton_Accion" type="Control" parent="Control_Winner"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button" type="Button" parent="Control_Winner/Control_Botton_Accion"]
+margin_left = 1800.0
+margin_top = 1581.99
+margin_right = 2190.0
+margin_bottom = 1951.99
+custom_styles/hover = SubResource( 10 )
+custom_styles/pressed = SubResource( 11 )
+custom_styles/normal = SubResource( 12 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="Control_Winner/Control_Botton_Accion/Button"]
+margin_left = -109.941
+margin_top = 404.057
+margin_right = 493.059
+margin_bottom = 555.057
+custom_fonts/font = SubResource( 2 )
+custom_colors/font_color = Color( 0.141176, 0.176471, 0.207843, 1 )
+text = "Repetir
+"
+align = 1
+valign = 1
+
+[node name="Sprite" type="Sprite" parent="Control_Winner/Control_Botton_Accion/Button"]
+position = Vector2( 194.783, 156.81 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 7 )
+
+[connection signal="pressed" from="Control_Boton_Pausa/Button_Pausa" to="." method="_on_Button_Pausa_pressed"]
+[connection signal="pressed" from="Control_Menu_Pausa/Control_Botones/Button_Volver" to="." method="_on_Button_Volver_pressed"]
+[connection signal="pressed" from="Control_Menu_Pausa/Control_Botones/Button_Home" to="." method="_on_Button_Home_pressed"]
+[connection signal="pressed" from="Control_Menu_Pausa/Control_Botones/Button_Salir" to="." method="_on_Button_Salir_pressed"]
+[connection signal="pressed" from="Control_Game_Over/Control_Botton_Accion/Button_Repetir" to="." method="_on_Button_Repetir_pressed"]

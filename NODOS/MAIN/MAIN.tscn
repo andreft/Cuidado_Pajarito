@@ -1,0 +1,352 @@
+[gd_scene load_steps=19 format=2]
+
+[ext_resource path="res://NODOS/MAIN/MAIN.gd" type="Script" id=1]
+[ext_resource path="res://IMAGENES/ICONOS/right.png" type="Texture" id=2]
+[ext_resource path="res://IMAGENES/Bird/Bird01/Bird01_00.png" type="Texture" id=3]
+[ext_resource path="res://FUENTES/LuckiestGuy-Regular.ttf" type="DynamicFontData" id=5]
+[ext_resource path="res://IMAGENES/User Interfaces/BirdSelectScreen.png" type="Texture" id=6]
+[ext_resource path="res://IMAGENES/Backgrounds/4.png" type="Texture" id=8]
+[ext_resource path="res://IMAGENES/TITULO/-CUIDADO-PAJARITO-20-8-2025.png" type="Texture" id=9]
+[ext_resource path="res://IMAGENES/User Interfaces/ScoreBackground.png" type="Texture" id=10]
+[ext_resource path="res://IMAGENES/Bird/Pajaros/Pajaros1.png" type="Texture" id=13]
+[ext_resource path="res://IMAGENES/Backgrounds/1.png" type="Texture" id=14]
+[ext_resource path="res://IMAGENES/TITULO/ELEGIR-PAJARO-20-8-2025.png" type="Texture" id=15]
+[ext_resource path="res://IMAGENES/ICONOS/arrowRight.png" type="Texture" id=16]
+[ext_resource path="res://IMAGENES/ICONOS/arrowLeft.png" type="Texture" id=17]
+[ext_resource path="res://IMAGENES/TITULO/ELEGIR-NIVEL-20-8-2025.png" type="Texture" id=18]
+
+[sub_resource type="DynamicFont" id=1]
+size = 120
+outline_size = 10
+outline_color = Color( 0.615494, 0.708071, 0.816406, 1 )
+extra_spacing_char = 5
+font_data = ExtResource( 5 )
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 0.87451, 0.72549, 0.266667, 1 )
+border_width_bottom = 50
+border_color = Color( 0.709804, 0.552941, 0.262745, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.768627, 0.423529, 0.356863, 1 )
+border_width_bottom = 50
+border_color = Color( 0.639216, 0.356863, 0.321569, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id=4]
+bg_color = Color( 0.917647, 0.505882, 0.0627451, 1 )
+border_width_bottom = 50
+border_color = Color( 0.737255, 0.411765, 0.129412, 1 )
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[node name="MAIN" type="Node2D"]
+script = ExtResource( 1 )
+
+[node name="Control_Backgroud" type="Control" parent="."]
+margin_left = -11.3137
+margin_top = -39.598
+margin_right = 28.6863
+margin_bottom = 0.402039
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Backgroud_1" type="ParallaxBackground" parent="Control_Backgroud"]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Control_Backgroud/Backgroud_1"]
+position = Vector2( -5.65686, -164.049 )
+motion_mirroring = Vector2( 4150, 0 )
+
+[node name="Sprite" type="Sprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 690.329, 1136.07 )
+scale = Vector2( 3.5, 3.5 )
+texture = ExtResource( 8 )
+
+[node name="Sprite2" type="Sprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 2085.84, 1136.07 )
+scale = Vector2( 3.5, 3.5 )
+texture = ExtResource( 8 )
+
+[node name="Sprite3" type="Sprite" parent="Control_Backgroud/Backgroud_1/ParallaxLayer"]
+position = Vector2( 3476.92, 1136.07 )
+scale = Vector2( 3.5, 3.5 )
+texture = ExtResource( 8 )
+
+[node name="Control_Titulo" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Titulo"]
+position = Vector2( 1920, 476.556 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 9 )
+
+[node name="Control_Puntaje" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Puntaje"]
+position = Vector2( 1920, 1173.13 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 10 )
+
+[node name="Label_Mensaje" type="Label" parent="Control_Puntaje"]
+margin_left = 1379.54
+margin_top = 994.745
+margin_right = 2492.54
+margin_bottom = 1115.74
+custom_fonts/font = SubResource( 1 )
+text = "EL mejor puntaje"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label_Mas" type="Label" parent="Control_Puntaje"]
+margin_left = 1548.53
+margin_top = 1125.91
+margin_right = 1873.53
+margin_bottom = 1246.91
+custom_fonts/font = SubResource( 1 )
+text = "+"
+align = 1
+valign = 1
+
+[node name="Label_Cargar_Max_Puntos" type="Label" parent="Control_Puntaje"]
+margin_left = 1739.19
+margin_top = 1131.26
+margin_right = 2064.19
+margin_bottom = 1252.26
+custom_fonts/font = SubResource( 1 )
+text = "000"
+align = 1
+valign = 1
+
+[node name="Control_Jugar" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Play" type="Button" parent="Control_Jugar"]
+margin_left = 1733.37
+margin_top = 1637.67
+margin_right = 2123.37
+margin_bottom = 2007.67
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Jugar/Button_Play"]
+position = Vector2( 197.877, 151.344 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 2 )
+
+[node name="Control_Seleccionar" type="Control" parent="."]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Seleccionar" type="Button" parent="Control_Seleccionar"]
+margin_left = 1206.75
+margin_top = 1648.78
+margin_right = 1596.75
+margin_bottom = 2018.78
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Seleccionar/Button_Seleccionar"]
+modulate = Color( 0.199219, 0.149742, 0.0964966, 1 )
+position = Vector2( 188.184, 157.929 )
+scale = Vector2( 2, 2 )
+texture = ExtResource( 3 )
+
+[node name="Control_Elegir" type="Control" parent="."]
+visible = false
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Elegir_Pajaro" type="Control" parent="Control_Elegir"]
+margin_top = -3.0
+margin_right = 40.0
+margin_bottom = 37.0
+
+[node name="Control_Contenedor" type="Control" parent="Control_Elegir/Control_Elegir_Pajaro"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite5" type="Sprite" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Contenedor"]
+position = Vector2( 923.218, 927.945 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Contenedor"]
+position = Vector2( 939.078, 366.641 )
+scale = Vector2( 1.5, 1.5 )
+texture = ExtResource( 15 )
+
+[node name="Control_Pajaro" type="Control" parent="Control_Elegir/Control_Elegir_Pajaro"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Pajaro_Iz" type="Button" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro"]
+margin_left = 361.236
+margin_top = 1182.18
+margin_right = 751.236
+margin_bottom = 1552.18
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro/Button_Pajaro_Iz"]
+position = Vector2( 192.907, 150.542 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 17 )
+
+[node name="Button_Pajaro_Dr" type="Button" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro"]
+margin_left = 1094.38
+margin_top = 1173.7
+margin_right = 1484.38
+margin_bottom = 1543.7
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro/Button_Pajaro_Dr"]
+position = Vector2( 195.29, 150.878 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 16 )
+
+[node name="Textura_Pajaro" type="TextureRect" parent="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro"]
+margin_left = 488.313
+margin_top = 543.75
+margin_right = 704.313
+margin_bottom = 693.75
+rect_scale = Vector2( 4, 4 )
+texture = ExtResource( 13 )
+
+[node name="Control_Elegir_Nivel" type="Control" parent="Control_Elegir"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Control_Contenedor" type="Control" parent="Control_Elegir/Control_Elegir_Nivel"]
+margin_right = 40.0
+margin_bottom = 40.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite6" type="Sprite" parent="Control_Elegir/Control_Elegir_Nivel/Control_Contenedor"]
+position = Vector2( 2922.78, 927.945 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 6 )
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Nivel/Control_Contenedor"]
+position = Vector2( 2957.85, 404.65 )
+scale = Vector2( 1.2, 1.2 )
+texture = ExtResource( 18 )
+
+[node name="Control_Nivel" type="Control" parent="Control_Elegir/Control_Elegir_Nivel"]
+margin_left = 2024.92
+margin_top = -26.9391
+margin_right = 2064.92
+margin_bottom = 13.0609
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Textura_Nivel" type="TextureRect" parent="Control_Elegir/Control_Elegir_Nivel/Control_Nivel"]
+margin_left = 706.051
+margin_top = 524.911
+margin_right = 1106.05
+margin_bottom = 1239.91
+texture = ExtResource( 14 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Button_Nivel_Iz" type="Button" parent="Control_Elegir/Control_Elegir_Nivel/Control_Nivel"]
+margin_left = 361.236
+margin_top = 1182.18
+margin_right = 751.236
+margin_bottom = 1552.18
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Nivel/Control_Nivel/Button_Nivel_Iz"]
+position = Vector2( 192.907, 150.542 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 17 )
+
+[node name="Button_Nivel_Dr" type="Button" parent="Control_Elegir/Control_Elegir_Nivel/Control_Nivel"]
+margin_left = 1094.38
+margin_top = 1173.7
+margin_right = 1484.38
+margin_bottom = 1543.7
+custom_styles/hover = SubResource( 2 )
+custom_styles/pressed = SubResource( 3 )
+custom_styles/normal = SubResource( 4 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Control_Elegir/Control_Elegir_Nivel/Control_Nivel/Button_Nivel_Dr"]
+position = Vector2( 195.29, 150.878 )
+scale = Vector2( 3, 3 )
+texture = ExtResource( 16 )
+
+[connection signal="pressed" from="Control_Jugar/Button_Play" to="." method="_on_Button_Play_pressed"]
+[connection signal="pressed" from="Control_Seleccionar/Button_Seleccionar" to="." method="_on_Button_Seleccionar_pressed"]
+[connection signal="pressed" from="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro/Button_Pajaro_Iz" to="." method="_on_Button_Pajaro_Iz_pressed"]
+[connection signal="pressed" from="Control_Elegir/Control_Elegir_Pajaro/Control_Pajaro/Button_Pajaro_Dr" to="." method="_on_Button_Pajaro_Dr_pressed"]
+[connection signal="pressed" from="Control_Elegir/Control_Elegir_Nivel/Control_Nivel/Button_Nivel_Iz" to="." method="_on_Button_Nivel_Iz_pressed"]
+[connection signal="pressed" from="Control_Elegir/Control_Elegir_Nivel/Control_Nivel/Button_Nivel_Dr" to="." method="_on_Button_Nivel_Dr_pressed"]

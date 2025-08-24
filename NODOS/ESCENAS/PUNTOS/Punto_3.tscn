@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://SONIDOS/puntos.wav" type="AudioStream" id=1]
+[ext_resource path="res://IMAGENES/TITULO/-3-23-8-2025.png" type="Texture" id=2]
+[ext_resource path="res://NODOS/ESCENAS/PUNTOS/Punto_3.gd" type="Script" id=3]
+
+[sub_resource type="Animation" id=1]
+resource_name = "Animation_Puntos_G"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0, 0 ), Vector2( 0, 0 ), Vector2( 0, 0 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sprite:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 0.1, 0.1 ), Vector2( 0.2, 0.2 ), Vector2( 0.1, 0.1 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sprite:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 0.909804, 0.937255, 0.105882, 1 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[node name="Punto_3" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="Sprite" type="Sprite" parent="."]
+scale = Vector2( 0.1, 0.1 )
+texture = ExtResource( 2 )
+
+[node name="Animation_Puntos" type="AnimationPlayer" parent="."]
+anims/Animation_Puntos_G = SubResource( 1 )
+
+[node name="Sonido_Puntos" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 1 )
+volume_db = -15.0
+
+[node name="Timer_Dead" type="Timer" parent="."]
+wait_time = 0.9
+autostart = true
+
+[connection signal="finished" from="Sonido_Puntos" to="." method="_on_Sonido_Puntos_finished"]
+[connection signal="timeout" from="Timer_Dead" to="." method="_on_Timer_Dead_timeout"]
